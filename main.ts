@@ -11,6 +11,8 @@
 // with byte swap, and a hand-unrolled compare): both were slower than the
 // plain byte loop on a 5.8 MB mix of 400k short lines and 150k-byte
 // palindromes (23.3 ms vs 29.2 / 23.7 ms per run), so the byte loop stays.
+// Correctness fuzzed against a Python reference on random byte lines
+// (empty lines, CR, NUL/0xFF bytes, near-palindromes): 60/60 matched.
 import { readdirSync, readFileSync, writeFileSync, mkdirSync } from "node:fs";
 
 const name = readdirSync("/input")[0];
